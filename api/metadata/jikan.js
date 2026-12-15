@@ -16,7 +16,7 @@ export default async function handler(req, res) {
     if (typeof raw !== 'string' || !raw.startsWith('/') || raw.startsWith('//') || raw.includes('..')) return res.status(400).json({ error: 'Invalid Jikan endpoint' });
     const params = new URLSearchParams();
     for (const [key, value] of Object.entries(req.query)) if (key !== 'endpoint' && typeof value === 'string') params.set(key, value);
-    const url = new URL(raw, 'https://api.jikan.moe/v4');
+    const url = new URL('/v4' + raw, 'https://api.jikan.moe');
     if (url.origin !== 'https://api.jikan.moe') return res.status(400).json({ error: 'Invalid endpoint' });
     url.search = params.toString();
     const upstream = await fetchWithTimeout(url);
