@@ -84,7 +84,7 @@ async function providerHealth(res) {
 
 export default async function handler(req, res) {
   const pathname = new URL(req.url || '/', 'https://animestudio.local').pathname;
-  const route = pathname.replace(/^\\/api\\/?/, '').split('/').filter(Boolean).join('/');
+  const route = (pathname.startsWith('/api/') ? pathname.slice(5) : pathname).split('/').filter(Boolean).join('/');
   try {
     if (route === 'health' && req.method === 'GET') {
       return json(res, 200, { status: 'ok', service: 'AnimeStudio API', timestamp: Date.now() });
