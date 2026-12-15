@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-base: #0A0A0B;
+    --bg-elevated: #121214;
+    --bg-surface: #1A1A1D;
+    --text-primary: #F5F5F7;
+    --text-secondary: #A1A1A6;
+    --text-tertiary: #6E6E73;
+    --accent-violet: #7C5CFF;
+    --accent-blue: #5C9DFF;
+    --status-success: #30D158;
+    --status-warning: #FF9F0A;
+    --status-error: #FF453A;
+  }
+
+  html {
+    background-color: #0A0A0B;
+    color: #F5F5F7;
+    font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+    line-height: 1.5;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  /* Custom subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0A0A0B;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #27272B;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3A3A40;
+  }
+}
+
+@layer utilities {
+  .glass-surface {
+    background-color: rgba(18, 18, 20, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "AnimeStudio",
+  "description": "Platform streaming anime gratis dengan subtitle Indonesia, metadata multi-provider AniList & Jikan, dan pemutar HLS adaptif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
